@@ -4,8 +4,14 @@ void main() {
   runApp(MyApp());
 }
 
-class MyApp extends StatelessWidget {
-  MyApp({super.key});
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
   var emailText = TextEditingController();
   var passText = TextEditingController();
   final List<String> name = [
@@ -68,12 +74,14 @@ class MyApp extends StatelessWidget {
             height: 300,
             child: Column(
               children: [
-                Text("Current Time:${time}", style: TextStyle(fontSize: 22)),
+                Text(
+                  "Current Time=${time.hour} and ${time.minute} and ${time.second} and year ${time.year} and ${time.month} and ${time.day} and ${time.weekday}",
+                ),
                 ElevatedButton(
                   onPressed: () {
                     setState(() {});
                   },
-                  child: Text("Current Time", style: TextStyle(fontSize: 18)),
+                  child: Text("Current Time"),
                 ),
               ],
             ),
